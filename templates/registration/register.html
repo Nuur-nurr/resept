@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<h2>Create an account</h2>
+<form method="post" class="form-card" id="auth-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Register</button>
+</form>
+<div id="auth-message" aria-live="polite"></div>
+{% endblock %}

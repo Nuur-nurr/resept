@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}All Desserts{% endblock %}
+
+{% block content %}
+<section class="hero fade-in">
+    <h2>Sweet ideas for every craving</h2>
+    <p>Browse and share your best dessert recipes.</p>
+</section>
+
+<section class="grid">
+    {% for recipe in recipes %}
+        <article class="card">
+            {% if recipe.image %}
+                <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}">
+            {% else %}
+                <div class="placeholder">No image yet</div>
+            {% endif %}
+            <h3>{{ recipe.title }}</h3>
+            <p>{{ recipe.description|truncatechars:100 }}</p>
+            {% if recipe.is_featured %}
+                <span class="badge">Featured</span>
+            {% endif %}
+            <a class="btn" href="{% url 'recipe_detail' recipe.pk %}">View Recipe</a>
+        </article>
+    {% empty %}
+        <p>No recipes yet. {% if user.is_authenticated %}Add the first one!{% else %}Sign in to add a recipe.{% endif %}</p>
+    {% endfor %}
+</section>
+{% endblock %}
